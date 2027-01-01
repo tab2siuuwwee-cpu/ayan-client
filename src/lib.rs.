@@ -1,0 +1,24 @@
+use mod_api::{
+    ClientHost, Hooks, InputKeyEvent, KeyAction,
+};
+
+const CLIENT_ID: &str = "ayan_client";
+
+#[derive(Default)]
+pub struct AyanClient;
+
+#[mod_api::horizon_mod]
+impl Hooks for AyanClient {
+    fn input_key(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut InputKeyEvent<'_>,
+    ) {
+        if event.action == KeyAction::Press
+            && event.key == "key.keyboard.right.shift"
+            && host.playing()
+        {
+            host.mod_screen_open(CLIENT_ID);
+        }
+    }
+}
