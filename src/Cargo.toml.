@@ -1,0 +1,13 @@
+[package]
+name = "ayan-client"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+horizon-mod-api = { git = "https://github.com/horizon-rust/horizon" }
+
+[workspace]
